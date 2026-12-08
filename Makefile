@@ -1,5 +1,6 @@
 CXX ?= g++
-CXXFLAGS ?= -std=c++17 -O3 -Wall -Wextra
+CXXFLAGS ?= -O3
+ALL_CXXFLAGS = -std=c++17 -Wall -Wextra -Wpedantic $(CXXFLAGS)
 LDFLAGS ?=
 
 PREFIX ?= /usr/local
@@ -11,12 +12,15 @@ ZSH_COMPLETION_DIR ?= $(DATADIR)/zsh/site-functions
 TARGET = fswap
 SRC = src/fswap.cpp
 
-.PHONY: all clean install uninstall
+.PHONY: all clean test install uninstall
 
 all: $(TARGET)
 
 $(TARGET): $(SRC)
-	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET) $(LDFLAGS)
+	$(CXX) $(ALL_CXXFLAGS) $(SRC) -o $(TARGET) $(LDFLAGS)
+
+test: $(TARGET)
+	@./tests/test_fswap.sh ./$(TARGET)
 
 clean:
 	rm -f $(TARGET)

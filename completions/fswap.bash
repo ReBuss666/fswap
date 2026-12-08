@@ -2,7 +2,7 @@ _fswap_completion() {
   local cur prev words cword
   _init_completion -s || return
 
-  local opts="-a --atomic -p --perms -u --undo -v --verbose -h --help"
+  local opts="-a --atomic -p --perms -u --undo -n --dry-run -v --verbose -V --version -h --help"
 
   if [[ "$cur" == -* ]]; then
     COMPREPLY=($(compgen -W "$opts" -- "$cur"))

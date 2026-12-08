@@ -1,13 +1,13 @@
-# Скомпилированный бинарник
-fswap
+# Compiled binary and objects
+/fswap
 *.o
 
-# Файлы сборки Arch Linux
+# Arch Linux makepkg build artifacts
 *.tar.gz
 *.tar.zst
 pkg/
-src/
+src/fswap-*/
 .SRCINFO
 
-# Временные файлы
+# Temporary files
 *.tmp

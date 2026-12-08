@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
-echo "=> Компиляция fswap..."
+echo "=> Building fswap..."
 make
 
-echo "=> Установка fswap в систему (требуются права root)..."
+echo "=> Installing fswap (requires root privileges)..."
 sudo make install
 
-echo "=> Успешно установлено! Введите 'fswap -h' для вызова справки."
-echo "=> (Возможно, потребуется перезапустить терминал для работы автодополнения)."
+echo "=> Done! Run 'fswap -h' for usage information."
+echo "=> You may need to restart your shell for tab completions to take effect."

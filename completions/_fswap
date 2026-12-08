@@ -5,7 +5,9 @@ _fswap() {
         '(-a --atomic)'{-a,--atomic}'[Use kernel RENAME_EXCHANGE]' \
         '(-p --perms)'{-p,--perms}'[Swap chmod permissions along with file contents]' \
         '(-u --undo)'{-u,--undo}'[Revert the last swap operation]' \
+        '(-n --dry-run)'{-n,--dry-run}'[Show what would be done without making changes]' \
         '(-v --verbose)'{-v,--verbose}'[Print detailed execution log]' \
+        '(-V --version)'{-V,--version}'[Show version information]' \
         '(-h --help)'{-h,--help}'[Display help menu]' \
         '*:files:_files'
 }
